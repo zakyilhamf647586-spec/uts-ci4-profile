@@ -17,27 +17,27 @@ class AuthController extends BaseController
             $username = trim((string) $this->request->getPost('username'));
             $password = (string) $this->request->getPost('password');
 
-            $dataUser = [
-                'username' => 'april',
-                'password' => md5('123'),
-                'role'     => 'admin',
-                'email'    => 'april@example.com',
-            ];
+            $user = db_connect()
+                ->table('user')
+                ->where('username', $username)
+                ->get()
+                ->getRowArray();
 
-            if ($username !== $dataUser['username']) {
+            if (! $user) {
                 session()->setFlashdata('failed', 'Username Tidak Ditemukan');
                 return redirect()->to(site_url('login'));
             }
 
-            if (md5($password) !== $dataUser['password']) {
+            if (! password_verify($password, $user['password'])) {
                 session()->setFlashdata('failed', 'Username & Password Salah');
                 return redirect()->to(site_url('login'));
             }
 
             session()->set([
-                'username'   => $dataUser['username'],
-                'role'       => $dataUser['role'],
-                'email'      => $dataUser['email'],
+                'user_id'    => $user['id'],
+                'username'   => $user['username'],
+                'role'       => $user['role'],
+                'email'      => $user['email'],
                 'login_time' => Time::now('Asia/Jakarta')->toDateTimeString(),
                 'isLoggedIn' => true,
             ]);
