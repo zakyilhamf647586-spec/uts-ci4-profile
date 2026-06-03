@@ -19,7 +19,8 @@
         </a>
     </li>
 
-    <li class="nav-item <?= uri_string() === 'produk' ? 'active' : '' ?>">
+    <?php $isProduk = str_starts_with(uri_string(), 'produk'); ?>
+    <li class="nav-item <?= $isProduk ? 'active' : '' ?>">
         <a class="nav-link" href="<?= base_url('produk') ?>">
             <i class="fas fa-box"></i>
             <span>Produk</span>
