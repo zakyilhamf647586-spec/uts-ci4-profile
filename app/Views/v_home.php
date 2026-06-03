@@ -2,36 +2,43 @@
 
 <?= $this->section('content') ?>
 
-<h1 class="h3 mb-4 text-gray-800"><?= esc($title ?? 'Home') ?></h1>
-
-<div class="row">
-    <div class="col-12 mb-4">
-        <div class="card shadow">
-            <div class="card-body">
-                <p class="mb-1">Selamat datang, <strong><?= esc(session()->get('username')) ?></strong>.</p>
-                <p class="mb-0">Role Anda: <strong><?= esc(session()->get('role')) ?></strong>.</p>
-            </div>
-        </div>
-    </div>
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800"><?= esc($title ?? 'Home') ?></h1>
 </div>
 
 <div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">Data User</h6>
+        <span class="badge badge-primary"><?= count($users ?? []) ?> user</span>
+    </div>
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table table-bordered" width="100%" cellspacing="0">
-                <thead>
+            <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+                <thead class="thead-light">
                     <tr>
-                        <th>#</th>
-                        <th>Nama</th>
-                        <th>Posisi</th>
-                        <th>Umur</th>
-                        <th>Tanggal</th>
+                        <th style="width: 70px;">#</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Dibuat</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>Firman</td><td>Designer</td><td>28</td><td>2016-05-25</td></tr>
-                    <tr><td>2</td><td>Andi</td><td>Developer</td><td>35</td><td>2014-12-05</td></tr>
-                    <tr><td>3</td><td>Nabila</td><td>HR</td><td>30</td><td>2017-08-17</td></tr>
+                    <?php if (! empty($users)) : ?>
+                        <?php $no = 1; foreach ($users as $user) : ?>
+                            <tr>
+                                <td><?= $no++ ?></td>
+                                <td><?= esc($user['username']) ?></td>
+                                <td><?= esc($user['email']) ?></td>
+                                <td><span class="badge badge-info text-uppercase"><?= esc($user['role']) ?></span></td>
+                                <td><?= esc($user['created_at'] ?? '-') ?></td>
+                            </tr>
+                        <?php endforeach ?>
+                    <?php else : ?>
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">Data user belum tersedia.</td>
+                        </tr>
+                    <?php endif ?>
                 </tbody>
             </table>
         </div>

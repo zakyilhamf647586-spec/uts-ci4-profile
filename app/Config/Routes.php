@@ -12,8 +12,8 @@ $routes->set404Override();
 $routes->setAutoRoute(false);
 
 $routes->get('/', 'Home::index', ['filter' => 'auth']);
-$routes->get('produk', 'Home::produk', ['filter' => 'auth']);
-$routes->get('keranjang', 'Home::keranjang', ['filter' => 'auth']);
+$routes->get('produk', 'ProdukController::index', ['filter' => 'auth']);
+$routes->get('keranjang', 'TransaksiController::index', ['filter' => 'auth']);
 $routes->get('profile', 'ProfileController::index', ['filter' => 'auth']);
 
 $routes->get('login', 'AuthController::login');
