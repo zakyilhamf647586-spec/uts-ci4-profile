@@ -34,7 +34,7 @@ abstract class BaseController extends Controller
      *
      * @var list<string>
      */
-    protected $helpers = ['url'];
+    protected $helpers = ['url', 'form'];
 
     /**
      * Be sure to declare any property with the same name as any new method

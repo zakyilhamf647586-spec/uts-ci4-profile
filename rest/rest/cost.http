@@ -1,0 +1,8 @@
+POST https://rajaongkir.komerce.id/api/v1/calculate/domestic-cost
+key: nK54frTx3741500b0d310e4fcNiMhxgJ
+Content-Type: application/x-www-form-urlencoded
+
+origin=65006
+&destination=65005
+&weight=1000
+&courier=jne

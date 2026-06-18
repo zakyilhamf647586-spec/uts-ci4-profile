@@ -12,14 +12,24 @@
         </a>
     </li>
 
-    <li class="nav-item <?= uri_string() === 'keranjang' ? 'active' : '' ?>">
+    <?php $isKeranjang = str_starts_with(uri_string(), 'keranjang'); ?>
+    <li class="nav-item <?= $isKeranjang ? 'active' : '' ?>">
         <a class="nav-link" href="<?= base_url('keranjang') ?>">
             <i class="fas fa-shopping-cart"></i>
             <span>Keranjang</span>
         </a>
     </li>
 
-    <li class="nav-item <?= uri_string() === 'produk' ? 'active' : '' ?>">
+    <?php $isCheckout = str_starts_with(uri_string(), 'checkout'); ?>
+    <li class="nav-item <?= $isCheckout ? 'active' : '' ?>">
+        <a class="nav-link" href="<?= base_url('checkout') ?>">
+            <i class="fas fa-truck"></i>
+            <span>Checkout Ongkir</span>
+        </a>
+    </li>
+
+    <?php $isProduk = str_starts_with(uri_string(), 'produk'); ?>
+    <li class="nav-item <?= $isProduk ? 'active' : '' ?>">
         <a class="nav-link" href="<?= base_url('produk') ?>">
             <i class="fas fa-box"></i>
             <span>Produk</span>

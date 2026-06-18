@@ -16,5 +16,7 @@
 <script src="<?= base_url('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
 <script src="<?= base_url('assets/js/sb-admin-2.min.js') ?>"></script>
 
+<?= $this->renderSection('script') ?>
+
 </body>
 </html>
