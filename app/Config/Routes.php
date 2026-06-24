@@ -19,3 +19,8 @@ $routes->get('profile', 'ProfileController::index', ['filter' => 'auth']);
 $routes->get('login', 'AuthController::login');
 $routes->post('login', 'AuthController::login');
 $routes->get('logout', 'AuthController::logout');
+
+$routes->get('api/product', 'ApiController::products');
+$routes->get('api/transaction', 'ApiController::transactions');
+
+$routes->get('history', 'TransaksiController::history');

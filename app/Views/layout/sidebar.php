@@ -26,6 +26,13 @@
         </a>
     </li>
 
+    <li class="nav-item <?= uri_string() === 'history' ? 'active' : '' ?>">
+        <a class="nav-link" href="<?= base_url('history') ?>">
+            <i class="fas fa-history"></i>
+            <span>History</span>
+        </a>
+    </li>
+
     <li class="nav-item <?= uri_string() === 'profile' ? 'active' : '' ?>">
         <a class="nav-link" href="<?= base_url('profile') ?>">
             <i class="fas fa-user"></i>
